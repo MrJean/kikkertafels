@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<title>Kikkertafels</title>
+<meta name="claude:search" content="Oefenspel voor maaltafels en deeltafels van 1 tot 10. Een kind kiest het juiste antwoord uit vier grote knoppen en laat zo een oranje kikker over waterlelies springen. Met hulp in groepjes, keuze van tafels en een overzicht van wat al gekend is. Times tables and division quiz game with a frog on a pond.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{--water:#0d6470;--deep:#084650;--ink:#0b3540;--leaf:#3f9b4f;--pink:#cf1f6b;--sun:#ffb52e;--pale:#e2f3f1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--water);color:#fff;color-scheme:light;font:500 18px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:12px 16px 40px}
+h1,h2,p{margin:0}h1{font-size:34px;line-height:1.05;font-weight:800}h2{font-size:23px;line-height:1.15;font-weight:800}
+button{font:inherit;font-weight:700;border:0;border-radius:16px;min-height:48px;padding:8px 14px;color:var(--ink);background:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.go{display:block;width:100%;background:var(--pink);color:#fff;font-size:25px;font-weight:800;min-height:64px;box-shadow:0 5px 0 #8d0f45}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8d0f45}
+.panel{background:#fff;color:var(--ink);border-radius:26px;padding:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+header button{white-space:nowrap;background:var(--deep);color:#fff;font-size:16px}
+#pond{position:relative;aspect-ratio:400/160;margin:4px 0 12px}
+#pond>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#frog{position:absolute;width:17%;transform:translate(-50%,-78%);transition:left .55s ease-in-out,top .55s ease-in-out}
+#frog svg{display:block;width:100%;overflow:visible}
+#frog.hop svg{animation:hop .55s ease-in-out}
+#frog.oei svg{animation:oei .4s}
+@keyframes hop{50%{transform:translateY(-55%) scale(1.08,1.12)}}
+@keyframes oei{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+</style>
+<header><h1>Kikkertafels</h1><button id="stop" hidden>Stoppen</button><button id="snd" aria-pressed="true">Geluid aan</button></header>
+<div id="pond" aria-hidden="true">
+<svg viewBox="0 0 400 160" id="pads"></svg>
+<div id="frog"><svg viewBox="0 0 100 84">
+<ellipse cx="50" cy="78" rx="40" ry="6" fill="#084650" opacity=".35"/>
+<path d="M10 76C2 60 14 48 26 52L34 76ZM90 76C98 60 86 48 74 52L66 76Z" fill="#e58a12"/>
+<path d="M50 20C80 20 88 40 84 58 81 73 68 79 50 79S19 73 16 58C12 40 20 20 50 20Z" fill="#ffb52e"/>
+<path d="M50 52c16 0 23 7 21 15-2 8-10 11-21 11s-19-3-21-11c-2-8 5-15 21-15Z" fill="#ffe3a1"/>
+<circle cx="30" cy="20" r="15" fill="#ffb52e"/><circle cx="70" cy="20" r="15" fill="#ffb52e"/>
+<circle cx="30" cy="19" r="10" fill="#fff"/><circle cx="70" cy="19" r="10" fill="#fff"/>
+<circle cx="32" cy="20" r="5.5" fill="#0b3540"/><circle cx="68" cy="20" r="5.5" fill="#0b3540"/>
+<circle cx="34" cy="18" r="1.8" fill="#fff"/><circle cx="70" cy="18" r="1.8" fill="#fff"/>
+<circle cx="24" cy="42" r="5" fill="#ff7d62"/><circle cx="76" cy="42" r="5" fill="#ff7d62"/>
+<path d="M34 40Q50 54 66 40" fill="none" stroke="#0b3540" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M28 80q4-8 10 0M62 80q6-8 10 0" fill="#e58a12"/></svg></div>
+</div>
+
+<style>
+#home{display:grid;gap:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.quick{display:flex;gap:8px}.quick button{background:var(--pale);font-size:16px;min-height:44px}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+#tabs button{font-size:25px;font-weight:800;min-height:58px;padding:0;background:var(--pale)}
+#mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 18px}
+#mode button{background:var(--pale);padding:8px 4px;line-height:1.15}#mode b{display:block;font-size:22px}
+#tabs [aria-pressed=true],#mode [aria-pressed=true]{background:var(--deep);color:#fff}
+#msg{min-height:26px;margin-top:10px;text-align:center;font-size:16px}
+summary{cursor:pointer;font-weight:700;font-size:20px;min-height:44px;display:flex;align-items:center;gap:10px}
+summary::before{content:"";border:7px solid transparent;border-left:10px solid var(--sun);border-right:0}
+details[open] summary::before{transform:rotate(90deg)}
+.kn{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr);gap:6px 12px;align-items:center;margin:8px 0 14px}
+.kn b{font-size:19px}.bar{height:18px;border-radius:9px;background:var(--pale);overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+.small{font-size:16px}#wis{background:var(--pale);margin-top:14px;font-size:16px}
+</style>
+<section id="home">
+<div class="panel">
+<div class="row"><h2>Welke tafels?</h2><div class="quick"><button id="q5">1 tot 5</button><button id="qa">Allemaal</button></div></div>
+<div id="tabs"></div>
+<h2>Maal of gedeeld?</h2>
+<div id="mode"><button data-m="x"><b>×</b>Maal</button><button data-m="d"><b>:</b>Gedeeld</button><button data-m="b"><b>× en :</b>Allebei</button></div>
+<button class="go" id="start">Springen maar!</button>
+<p id="msg" role="status"></p>
+</div>
+<details><summary>Wat ken ik al?</summary><div class="panel">
+<p class="small">Een som is gekend als ze twee keer na elkaar meteen juist was.</p>
+<div class="kn" id="know"></div>
+<p class="small" id="hard"></p>
+<button id="wis">Alles wissen</button></div></details>
+</section>
+
+<style>
+#play{display:grid;gap:14px}
+#q{font-size:clamp(50px,16vw,84px);font-weight:800;line-height:1;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#ans button{font-size:40px;font-weight:800;min-height:84px;border-radius:24px;line-height:1;box-shadow:0 6px 0 var(--deep)}
+#ans button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep)}
+#ans .no{background:var(--deep);color:#8fc0c4;text-decoration:line-through;box-shadow:none}
+#ans .ok{background:var(--sun);color:var(--ink)}
+#say{text-align:center;font-size:21px;font-weight:700;min-height:30px}
+#hint{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;margin-top:12px}
+.grp{text-align:center;font-weight:700;font-size:17px;line-height:1.3}
+.lf{aspect-ratio:1;border-radius:50%;background:var(--leaf);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:12%}
+.lf i{width:14%;min-width:6px;aspect-ratio:1;border-radius:50%;background:#fff}
+#help{justify-self:center;background:var(--deep);color:#fff}
+</style>
+<section id="play" hidden>
+<div class="panel"><div id="q"></div><div id="hintbox" hidden><p id="htxt" style="text-align:center;margin-top:12px"></p><div id="hint"></div></div></div>
+<p id="say" role="status"></p>
+<div id="ans"></div>
+<button id="help">Help me even</button>
+<button class="go" id="next" hidden>Verder</button>
+</section>
+
+<style>#end .panel{display:grid;gap:14px;text-align:center}#miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#miss span{background:var(--pale);border-radius:12px;padding:6px 12px;font-weight:700;font-size:20px}#other{background:var(--pale)}</style>
+<section id="end" hidden><div class="panel">
+<h2>Hoera, de kikker is bij de bloem!</h2><p id="res"></p><div id="miss"></div>
+<button class="go" id="again">Nog een keer</button><button id="other">Andere tafels kiezen</button>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='kikkertafels1',N=10;
+const S={sel:[1,2,3,4,5],mode:'b',snd:true,lv:{},won:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let G=null,timer=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// een som: o = 'x' of 'd', t = tafel, n = 1..10
+const id=f=>f.o+f.t+'-'+f.n, sum=f=>f.o==='x'?`${f.n} × ${f.t}`:`${f.n*f.t} : ${f.t}`, sol=f=>f.o==='x'?f.n*f.t:f.n;
+const facts=(tabs,mode)=>tabs.flatMap(t=>(mode==='b'?['x','d']:[mode]).flatMap(o=>Array.from({length:10},(_,i)=>({o,t,n:i+1}))));
+
+function options(f){
+  const p=sol(f),{n,t}=f;
+  const c=f.o==='x'?[(n+1)*t,(n-1)*t,n*(t+1),n*(t-1),p+1,p-1,p+2,p+10]:[n+1,n-1,n+2,n-2,t,n+3];
+  const u=[...new Set(c)].filter(v=>v>0&&v!==p);
+  return shuf([p,...shuf(u.slice(0,Math.max(3,Math.min(5,u.length)))).slice(0,3)]);
+}
+// moeilijke en nieuwe sommen komen vaker aan bod dan gekende
+function pick(){
+  const pool=facts(S.sel,S.mode),out=[];
+  while(out.length<N&&pool.length){
+    const w=pool.map(f=>{const l=S.lv[id(f)];return (l===undefined?4:[8,4,2,1][l])*(f.n===1||f.t===1?.4:1)});
+    let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;
+    while(i<w.length-1&&(r-=w[i])>0)i++;
+    out.push(pool.splice(i,1)[0]);
+  }
+  return out;
+}
+
+const P=Array.from({length:N+1},(_,i)=>[26+i*34.4,96+34*Math.sin(i*1.15)]);
+$('pads').innerHTML='<g fill="none" stroke="#2b8490" stroke-width="3" stroke-linecap="round"><path d="M40 30q16-8 32 0M150 18q14-7 28 0M300 26q16-8 32 0M6 150q14-7 28 0M210 154q16-8 32 0M352 152q12-6 24 0"/></g>'+
+P.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><ellipse cy="5" rx="17" ry="10" fill="#084650"/><path d="M0 0L16-5A17 10 0 1 1 9-8.5Z" fill="${i%2?'#3f9b4f':'#4fae58'}"/>${i===N?'<g transform="translate(0 -4)"><path d="M0 2C-20 0-22-12-20-18-10-16-3-8 0 2 3-8 10-16 20-18 22-12 20 0 0 2Z" fill="#f583b0"/><path d="M0 2C-13-6-13-20-9-26-2-20 0-10 0 2 0-10 2-20 9-26 13-20 13-6 0 2Z" fill="#ffb3cf"/><path d="M0 2C-7-8-6-22 0-31 6-22 7-8 0 2Z" fill="#fff"/></g>':''}</g>`).join('');
+let at=-1;
+function frog(i){
+  const f=$('frog'),[x,y]=P[i];f.style.left=x/4+'%';f.style.top=y/1.6+'%';
+  if(at>=0&&at!==i)kick('hop');at=i;
+}
+function kick(c){const f=$('frog');f.className='';void f.offsetWidth;f.className=c}
+
+let ac;
+function tone(list){
+  if(!S.snd)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    list.forEach(([hz,at,len])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)});
+  }catch(e){}
+}
+
+function show(v){for(const s of['home','play','end'])$(s).hidden=s!==v;$('stop').hidden=v!=='play';document.querySelector('h1').hidden=v==='play';scrollTo(0,0)}
+function home(){
+  clearTimeout(timer);G=null;show('home');frog(0);
+  $('tabs').innerHTML=Array.from({length:10},(_,i)=>`<button data-t="${i+1}" aria-pressed="${S.sel.includes(i+1)}" aria-label="Tafel van ${i+1}">${i+1}</button>`).join('');
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  $('msg').textContent=S.won?`Al ${S.won} keer bij de bloem geraakt!`:'';
+  const cnt=(t,o)=>facts([t],o).filter(f=>S.lv[id(f)]>=2).length;
+  $('know').innerHTML='<span></span><b>× maal</b><b>: gedeeld</b>'+Array.from({length:10},(_,i)=>`<b>${i+1}</b>`+['x','d'].map(o=>{const c=cnt(i+1,o);return `<div class="bar" role="img" aria-label="${c} van 10 gekend"><i style="width:${c*10}%"></i></div>`}).join('')).join('');
+  const h=facts([1,2,3,4,5,6,7,8,9,10],'b').filter(f=>S.lv[id(f)]===0);
+  $('hard').textContent=h.length?'Nog oefenen: '+h.slice(0,12).map(sum).join(',  '):'';
+  $('wis').textContent='Alles wissen';
+}
+function start(){
+  if(!S.sel.length){$('msg').textContent='Kies eerst een tafel.';return}
+  clearTimeout(timer);G={q:pick(),miss:[],opts:null,bad:[],done:false,hint:false};
+  show('play');frog(0);ask();
+}
+function ask(){
+  if(!G.q.length)return finish();
+  G.opts=options(G.q[0]);G.bad=[];G.done=false;G.hint=false;draw();$('say').textContent='';
+}
+function draw(){
+  const f=G.q[0],p=sol(f);
+  $('q').textContent=`${sum(f)} = ${G.done?p:'?'}`;
+  $('ans').innerHTML=G.opts.map(v=>`<button data-v="${v}" class="${G.bad.includes(v)?'no':G.done&&v===p?'ok':''}" ${G.done||G.bad.includes(v)?'disabled':''}>${v}</button>`).join('');
+  $('hintbox').hidden=!G.hint;$('help').hidden=G.hint||G.done;$('next').hidden=!(G.done&&(G.bad.length||G.hint));
+  if(G.hint){
+    $('htxt').textContent=f.o==='x'?`${f.n} ${f.n===1?'blad':'bladeren'} met telkens ${f.t}. Tel mee!`:`Hoeveel groepjes van ${f.t} zitten er in ${f.n*f.t}? Tel de bladeren.`;
+    $('hint').innerHTML=Array.from({length:f.n},(_,i)=>`<div class="grp"><div class="lf">${'<i></i>'.repeat(f.t)}</div>${f.o==='x'&&i===f.n-1&&!G.done?'?':(i+1)*f.t}</div>`).join('');
+  }
+}
+const yes=['Goed zo!','Super!','Knap!','Juist!','Mooi gesprongen!'];
+function answer(v){
+  if(!G||G.done)return;
+  const f=G.q[0],k=id(f);
+  if(v!==sol(f)){
+    G.bad.push(v);G.hint=true;S.lv[k]=0;save();
+    if(!G.miss.some(m=>id(m)===k))G.miss.push(f);
+    draw();$('say').textContent='Bijna! Kijk naar de bladeren.';kick('oei');tone([[260,0,.25]]);return;
+  }
+  G.done=true;draw();
+  if(G.bad.length||G.hint){
+    $('say').textContent='Ja! Deze som komt straks nog eens terug.';tone([[520,0,.2]]);
+  }else{
+    S.lv[k]=Math.min(3,(S.lv[k]??0)+1);save();
+    $('say').textContent=yes[Math.floor(Math.random()*yes.length)];
+    frog(N-G.q.length+1);tone([[523,0,.18],[659,.1,.18],[784,.2,.3]]);
+    timer=setTimeout(next,1200);
+  }
+}
+function next(){
+  if(!G||!G.done)return;
+  const f=G.q.shift();
+  if(G.bad.length||G.hint)G.q.splice(Math.min(3,G.q.length),0,f);
+  ask();
+}
+function finish(){
+  S.won++;save();show('end');frog(N);tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.5]]);
+  const m=G.miss.length;
+  $('res').textContent=m?`${N-m} van de ${N} sommen waren meteen juist. Deze mag je nog eens bekijken:`:`Alle ${N} sommen waren meteen juist. Wauw!`;
+  $('miss').innerHTML=G.miss.map(f=>`<span>${sum(f)} = ${sol(f)}</span>`).join('');G=null;
+}
+const label=()=>{$('snd').textContent=S.snd?'Geluid aan':'Geluid uit';$('snd').setAttribute('aria-pressed',S.snd)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=+b.dataset.t;S.sel=S.sel.includes(t)?S.sel.filter(x=>x!==t):[...S.sel,t].sort((a,b)=>a-b);b.setAttribute('aria-pressed',S.sel.includes(t));$('msg').textContent='';save()};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b){S.mode=b.dataset.m;save();home()}};
+$('q5').onclick=()=>{S.sel=[1,2,3,4,5];save();home()};
+$('qa').onclick=()=>{S.sel=[1,2,3,4,5,6,7,8,9,10];save();home()};
+$('wis').onclick=()=>{if($('wis').textContent==='Alles wissen'){$('wis').textContent='Zeker? Tik nog eens om te wissen';return}S.lv={};S.won=0;save();home()};
+$('snd').onclick=()=>{S.snd=!S.snd;save();label();tone([[659,0,.2]])};
+$('start').onclick=$('again').onclick=start;
+$('stop').onclick=$('other').onclick=home;
+$('next').onclick=next;
+$('help').onclick=()=>{if(!G||G.done)return;const f=G.q[0];G.hint=true;if(!G.miss.some(m=>id(m)===id(f)))G.miss.push(f);draw()};
+$('ans').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)answer(+b.dataset.v)};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({G}));
+const boot=d=>{label();home();if(d?.G?.q?.length){G=d.G;show('play');frog(N-G.q.length+(G.done&&!G.bad.length&&!G.hint?1:0));draw();if(G.done)$('next').hidden=false}};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
