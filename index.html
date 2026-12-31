@@ -5,8 +5,13 @@
 <title>Kikkertafels</title>
 <meta name="claude:search" content="Oefenspel voor maaltafels en deeltafels van 1 tot 10. Een kind kiest het juiste antwoord uit vier grote knoppen en laat zo een oranje kikker over waterlelies springen. Met hulp in groepjes, keuze van tafels en een overzicht van wat al gekend is. Times tables and division quiz game with a frog on a pond.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<meta name="theme-color" content="#0d6470">
+<meta name="apple-mobile-web-app-title" content="Kikkertafels">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
+@font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--water:#0d6470;--deep:#084650;--ink:#0b3540;--leaf:#3f9b4f;--pink:#cf1f6b;--sun:#ffb52e;--pale:#e2f3f1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--water);color:#fff;color-scheme:light;font:500 18px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
@@ -242,5 +247,6 @@ const boot=d=>{label();home();if(d?.G?.q?.length){G=d.G;show('play');frog(N-G.q.
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
